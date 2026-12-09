@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "bash scripts/start.sh",
     "lint": "eslint",
     "postinstall": "prisma generate"
   },
@@ -15,7 +15,8 @@
     "next": "16.5.1",
     "prisma": "^6.19.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -26,7 +27,9 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   }
 }

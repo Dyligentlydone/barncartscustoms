@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 
-const UPLOAD_ROOT = path.join(process.cwd(), "uploads");
+const UPLOAD_ROOT = process.env.UPLOAD_ROOT ?? path.join(process.cwd(), "uploads");
 
 const MIME: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -21,7 +21,7 @@ export async function GET(
   const { path: segments } = await params;
   const filePath = path.join(UPLOAD_ROOT, ...segments);
   const resolved = path.resolve(filePath);
-  if (!resolved.startsWith(UPLOAD_ROOT)) {
+  if (!resolved.startsWith(path.resolve(UPLOAD_ROOT))) {
     return new NextResponse("Not found", { status: 404 });
   }
   try {

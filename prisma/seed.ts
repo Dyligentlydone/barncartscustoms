@@ -5,7 +5,7 @@ import path from "path";
 
 const prisma = new PrismaClient();
 
-const UPLOAD_DIR = path.join(process.cwd(), "uploads", "seed");
+const UPLOAD_DIR = path.join(process.env.UPLOAD_ROOT ?? path.join(process.cwd(), "uploads"), "seed");
 
 function placeholderSvg(label: string, accent: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
@@ -52,6 +52,7 @@ async function main() {
   const carts = [
     {
       slug: "icon-i40l-signature",
+      displayOrder: 3,
       name: "ICON i40L Signature Edition",
       brand: "ICON",
       model: "i40L",
@@ -73,6 +74,7 @@ async function main() {
     },
     {
       slug: "evolution-d5-maverick",
+      displayOrder: 2,
       name: "Evolution D5 Maverick 6-Seater",
       brand: "Evolution",
       model: "D5 Maverick",
@@ -94,9 +96,10 @@ async function main() {
     },
     {
       slug: "club-car-onward-custom",
-      name: "Club Car Onward Barn Custom",
+      displayOrder: 1,
+      name: "Club Car Tempo Coastal Edition",
       brand: "Club Car",
-      model: "Onward",
+      model: "Tempo",
       year: 2023,
       price: 11900,
       condition: "Custom Build",
@@ -106,15 +109,17 @@ async function main() {
       battery: "48V AGM",
       range: "35 miles",
       topSpeed: "19 mph",
-      color: "Barn Red / Black",
+      color: "Ocean Teal / Tan",
       description:
-        "Our signature in-house build. A Club Car Onward transformed with a barn-red metallic finish, blacked-out trim, custom upholstery, and a sound system that turns heads before the paint does.",
+        "A coastal-inspired build finished in ocean teal over blacked-out trim. Diamond-stitched tan seating, a factory lift with all-terrain tires on machined alloys, LED headlight bar, extended canopy, and a rear flip seat for the crew.",
       features:
-        "Custom barn-red metallic paint\nBlacked-out trim package\nHand-stitched marine-grade upholstery\nPremium audio with subwoofer\nCustom 12\" gloss-black wheels\nChrome-delete package\nLED accent lighting",
-      accents: ["#8b1e24", "#d4af37"],
+        "Ocean teal body with blacked-out trim\nDiamond-stitched tan premium seats\nFactory lift kit\nAll-terrain tires on machined alloy wheels\nLED headlight bar\nExtended canopy top\nRear flip seat",
+      accents: ["#2e7f8c", "#d4af37"],
+      photo: "/uploads/carts/showcase-cart-1.png",
     },
     {
       slug: "ezgo-express-s4-preowned",
+      displayOrder: 6,
       name: "E-Z-GO Express S4 Elite",
       brand: "E-Z-GO",
       model: "Express S4",
@@ -136,6 +141,7 @@ async function main() {
     },
     {
       slug: "icon-i60-eco-navy",
+      displayOrder: 5,
       name: "ICON i60 ECO Navy Edition",
       brand: "ICON",
       model: "i60 ECO",
@@ -157,6 +163,7 @@ async function main() {
     },
     {
       slug: "madjax-x-series-storm",
+      displayOrder: 4,
       name: "MadJax X-Series Storm",
       brand: "MadJax",
       model: "X-Series Storm",
@@ -179,12 +186,14 @@ async function main() {
   ];
 
   for (const c of carts) {
-    const { accents, ...data } = c;
+    const { accents, photo, ...data } = c;
     const existing = await prisma.cart.findUnique({ where: { slug: c.slug } });
     if (existing) continue;
-    const images = accents.map((accent, i) =>
-      writePlaceholder(`${c.slug}-${i + 1}`, c.brand + " " + c.model, accent)
-    );
+    const images = photo
+      ? [photo]
+      : accents.map((accent, i) =>
+          writePlaceholder(`${c.slug}-${i + 1}`, c.brand + " " + c.model, accent)
+        );
     await prisma.cart.create({
       data: {
         ...data,

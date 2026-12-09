@@ -16,7 +16,7 @@ import { redirect } from "next/navigation";
 
 export type ActionState = { ok: boolean; error?: string } | null;
 
-const UPLOAD_ROOT = path.join(process.cwd(), "uploads");
+const UPLOAD_ROOT = process.env.UPLOAD_ROOT ?? path.join(process.cwd(), "uploads");
 const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"]);
 
 /* ---------------- Auth ---------------- */
