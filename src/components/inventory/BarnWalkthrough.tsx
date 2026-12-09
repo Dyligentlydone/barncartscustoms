@@ -516,14 +516,15 @@ function ExteriorScene({
             <rect x="796" y="560" width="10" height="322" fill="#000" opacity="0.45" />
           </g>
 
-          {/* Gooseneck lantern */}
-          <polygon points="822,484 700,700 944,700" fill="url(#lightCone)" opacity={1 - doors * 0.7} />
-          <rect x="794" y="468" width="12" height="10" fill="url(#ironStrap)" rx="2" />
-          <path d="M800 478 q0 -18 22 -18" stroke="#1a1d23" strokeWidth="6" fill="none" strokeLinecap="round" />
-          <path d="M806 462 L838 462 L846 478 L798 478 Z" fill="#14171d" />
-          <ellipse cx="822" cy="478" rx="24" ry="5" fill="#0a0c10" />
-          <ellipse cx="822" cy="482" rx="7" ry="4" fill="#e8b45a" />
-          <circle cx="822" cy="482" r="42" fill="url(#lanternHalo)" />
+          {/* Gooseneck lantern — centered over the doorway at x800 */}
+          <polygon points="800,484 690,700 910,700" fill="url(#lightCone)" opacity={1 - doors * 0.7} />
+          <rect x="793" y="466" width="14" height="12" fill="url(#ironStrap)" rx="2" />
+          <path d="M800 478 L800 460" stroke="#1a1d23" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <path d="M784 460 L816 460 L824 478 L776 478 Z" fill="#14171d" />
+          <line x1="784" y1="460" x2="816" y2="460" stroke="#4a5058" strokeWidth="1.2" opacity="0.5" />
+          <ellipse cx="800" cy="478" rx="24" ry="5" fill="#0a0c10" />
+          <ellipse cx="800" cy="482" rx="7" ry="4" fill="#e8b45a" />
+          <circle cx="800" cy="482" r="42" fill="url(#lanternHalo)" />
 
           <ellipse cx="800" cy="892" rx="420" ry="26" fill="#000" opacity="0.5" />
         </g>
