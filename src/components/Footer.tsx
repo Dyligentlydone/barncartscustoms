@@ -56,7 +56,6 @@ export default function Footer() {
               {'{dyligent}'}
             </a>
           </span>
-          <span className="uppercase tracking-[0.3em]">Drive Distinct</span>
         </div>
       </div>
     </footer>
