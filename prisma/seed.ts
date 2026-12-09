@@ -213,7 +213,8 @@ async function main() {
     { slug: "extended-top-86", name: "86\" Extended Roof Top", category: "General", price: 579, featured: false, description: "Full-coverage extended top shades rear-seat passengers. Includes struts and hardware.", accent: "#8a94a6" },
   ];
 
-  for (const a of accessories) {
+  const accessoryCount = await prisma.accessory.count();
+  for (const a of accessoryCount === 0 ? accessories : []) {
     const { accent, ...data } = a;
     const existing = await prisma.accessory.findUnique({ where: { slug: a.slug } });
     if (existing) continue;
