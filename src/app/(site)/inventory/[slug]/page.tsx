@@ -134,7 +134,11 @@ export default async function CartDetailPage({
             </p>
             <div className="mt-8 space-y-3 text-sm text-cream/80">
               <p>
-                Questions? Email us at{" "}
+                Questions? Call{" "}
+                <a href="tel:+16162875349" className="text-red-bright hover:underline">
+                  (616) 287-5349
+                </a>{" "}
+                or email{" "}
                 <a href="mailto:info@barncartscustoms.com" className="text-red-bright hover:underline">
                   info@barncartscustoms.com
                 </a>

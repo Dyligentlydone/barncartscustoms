@@ -36,6 +36,11 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-muted">
               <li>Allendale, Michigan</li>
               <li>
+                <a href="tel:+16162875349" className="text-cream/75 transition-colors hover:text-red-bright">
+                  (616) 287-5349
+                </a>
+              </li>
+              <li>
                 <a href="mailto:info@barncartscustoms.com" className="text-cream/75 transition-colors hover:text-red-bright">
                   info@barncartscustoms.com
                 </a>

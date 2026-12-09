@@ -29,6 +29,7 @@ export default function ContactPage() {
             </h2>
             <div className="mt-8 space-y-6">
               {[
+                ["Phone", "(616) 287-5349"],
                 ["Email", "info@barncartscustoms.com"],
                 ["Location", "Allendale, Michigan"],
                 ["Owners", "Randy & Julie Haverkamp"],
