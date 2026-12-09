@@ -133,8 +133,12 @@ export default async function CartDetailPage({
               obligation.
             </p>
             <div className="mt-8 space-y-3 text-sm text-cream/80">
-              <p>Prefer to talk? Call <span className="text-red-bright">(555) 555-0199</span></p>
-              <p>Showroom hours: Mon – Sat, 9am – 6pm</p>
+              <p>
+                Questions? Email us at{" "}
+                <a href="mailto:info@barncartscustoms.com" className="text-red-bright hover:underline">
+                  info@barncartscustoms.com
+                </a>
+              </p>
             </div>
           </Reveal>
           <Reveal delay={120}>

@@ -49,9 +49,9 @@ export default function AboutPage() {
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo.jpg"
-                  alt="Barn Carts Customs LLC"
-                  className="w-full border border-slate-line object-cover"
+                  src="/family.png"
+                  alt="Randy & Julie Haverkamp with their family"
+                  className="w-full border border-slate-line bg-coal object-cover"
                 />
                 <div className="absolute -bottom-5 -right-5 h-full w-full border border-red/30 -z-10" />
               </div>
@@ -60,28 +60,26 @@ export default function AboutPage() {
               <div>
                 <p className="eyebrow">Est. In The Barn</p>
                 <h2 className="mt-4 font-display text-4xl font-semibold text-cream">
-                  It Started With One Cart And A Old Barn
+                  A Family Business, Built In The Barn
                 </h2>
                 <div className="mt-6 space-y-5 leading-relaxed text-muted">
                   <p>
-                    Barn Carts Customs began the way most good things do — in a
-                    family barn, with a worn-out cart, a set of tools, and the
-                    stubborn belief that it could be built better than new. That
-                    first restoration turned into a second, then a third, and
-                    before long the barn wasn&apos;t a workshop anymore. It was a
-                    showroom.
+                    Barn Carts Customs is a family business owned by Randy &amp;
+                    Julie Haverkamp, located in Allendale, Michigan. What started
+                    as a hobby — bringing old golf carts back to new life — has
+                    become a passion of ours, and we love offering our customers
+                    high-quality used carts built with their vision.
                   </p>
                   <p>
-                    Today, that barn is still the heart of everything we do. Every
-                    cart on our floor — whether it&apos;s a factory-fresh build or a
-                    full custom restoration — is inspected, detailed, and finished
-                    under the same roof where it all started. When you browse our
-                    inventory, you&apos;re quite literally stepping inside.
+                    Every cart on our floor has been gone through with care, so
+                    what you see is what you get: a cart we&apos;d be proud to put
+                    our own family in. Speaking of which — that&apos;s us in the
+                    photo, and yes, the barn is real.
                   </p>
                   <p>
-                    We&apos;re not a mega-dealer, and we don&apos;t want to be. We
-                    carry a small, carefully chosen inventory so that every cart
-                    gets the attention it deserves — and every customer does too.
+                    You can choose from the built carts we have ready to go, or
+                    create a customized cart exactly the way you want it. We offer
+                    gas and electric carts from Yamaha and Club Car.
                   </p>
                 </div>
               </div>
@@ -125,14 +123,13 @@ export default function AboutPage() {
               <div>
                 <p className="eyebrow">What We Do</p>
                 <h2 className="mt-4 font-display text-4xl font-semibold text-cream">
-                  Sales, Customs, Service — Under One Roof
+                  Built Carts & Custom Builds — Under One Roof
                 </h2>
                 <p className="mt-6 leading-relaxed text-muted">
-                  Whether you&apos;re buying your first cart or building your dream
-                  machine, the barn handles it end to end. We stock new and
-                  pre-owned carts from the brands we trust, build one-of-one
-                  customs to order, and service everything we sell for as long as
-                  you own it.
+                  Whether you&apos;re after a ready-to-roll cart or a custom build
+                  tailored to your vision, we handle it right here in Allendale.
+                  We work with gas and electric carts from Yamaha and Club Car —
+                  brands we trust and know inside out.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link href="/" className="btn-primary">
@@ -147,10 +144,10 @@ export default function AboutPage() {
             <Reveal delay={150}>
               <ul className="divide-y divide-slate-line border-y border-slate-line">
                 {[
-                  ["Curated Inventory", "New, pre-owned, and custom builds — each one inspected and detailed before it hits the floor."],
-                  ["Custom Builds", "Lift kits, lithium conversions, premium audio, bespoke upholstery — designed with you, built by us."],
+                  ["Quality Used Carts", "Pre-owned carts brought back to life — gone through with care before they ever hit the floor."],
+                  ["Custom Builds", "Tell us your vision — colors, wheels, seating, accessories — and we build the cart around it."],
                   ["Accessories & Parts", "Everything we install in-house is also available to order, professionally fitted or shipped to your door."],
-                  ["Service & Support", "Pickup and delivery, routine service, and honest advice for the life of your cart."],
+                  ["Gas & Electric", "Yamaha and Club Car, gas and electric — we help you pick the right powertrain for how you ride."],
                 ].map(([title, body]) => (
                   <li key={title} className="py-6">
                     <h3 className="font-display text-lg font-semibold text-cream">{title}</h3>

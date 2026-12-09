@@ -25,13 +25,13 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:px-10">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold text-cream">
-              Visit the Showroom
+              Get In Touch
             </h2>
             <div className="mt-8 space-y-6">
               {[
-                ["Phone", "(555) 555-0199"],
-                ["Email", "sales@barncartscustoms.com"],
-                ["Hours", "Mon – Sat: 9am – 6pm · Sunday by appointment"],
+                ["Email", "info@barncartscustoms.com"],
+                ["Location", "Allendale, Michigan"],
+                ["Owners", "Randy & Julie Haverkamp"],
               ].map(([label, value]) => (
                 <div key={label} className="border-l-2 border-red pl-5">
                   <div className="text-[0.62rem] font-semibold uppercase tracking-[0.25em] text-muted">

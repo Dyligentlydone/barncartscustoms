@@ -32,12 +32,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="eyebrow mb-5">Visit The Showroom</h4>
+            <h4 className="eyebrow mb-5">Get In Touch</h4>
             <ul className="space-y-3 text-sm text-muted">
-              <li>Mon – Sat: 9am – 6pm</li>
-              <li>Sunday: By appointment</li>
-              <li className="pt-2 text-cream/75">(555) 555-0199</li>
-              <li className="text-cream/75">sales@barncartscustoms.com</li>
+              <li>Allendale, Michigan</li>
+              <li>
+                <a href="mailto:info@barncartscustoms.com" className="text-cream/75 transition-colors hover:text-red-bright">
+                  info@barncartscustoms.com
+                </a>
+              </li>
             </ul>
           </div>
         </div>
