@@ -531,13 +531,13 @@ function ExteriorScene({
 
         {/* The owners — standing in the yard left of the barn (preview) */}
         <g>
-          <ellipse cx="435" cy="898" rx="100" ry="13" fill="#000" opacity="0.55" />
+          <ellipse cx="435" cy="898" rx="115" ry="14" fill="#000" opacity="0.55" />
           <image
             href="/family.png"
-            x="347"
-            y="660"
-            width="176"
-            height="235"
+            x="330"
+            y="615"
+            width="210"
+            height="280"
             preserveAspectRatio="xMidYMax meet"
             style={{ filter: "brightness(0.72) saturate(0.9)" }}
           />

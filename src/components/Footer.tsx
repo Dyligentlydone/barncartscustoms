@@ -46,7 +46,15 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs tracking-wide text-muted md:flex-row">
           <span>© {new Date().getFullYear()} Barn Carts Customs. All rights reserved.</span>
           <span className="text-muted">
-            Website by: <span className="font-semibold text-cream/80">{'{dyligent}'}</span>
+            Website by:{" "}
+            <a
+              href="https://dyligent.solutions/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold transition-colors hover:text-cream"
+            >
+              {'{dyligent}'}
+            </a>
           </span>
           <span className="uppercase tracking-[0.3em]">Drive Distinct</span>
         </div>
