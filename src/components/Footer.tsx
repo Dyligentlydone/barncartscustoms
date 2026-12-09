@@ -45,6 +45,19 @@ export default function Footer() {
                   info@barncartscustoms.com
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/people/Barn-Carts-Customs/61593689236131/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-cream/75 transition-colors hover:text-red-bright"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+                    <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9V11H8v3h2.3v7h3.2Z" />
+                  </svg>
+                  Facebook
+                </a>
+              </li>
             </ul>
           </div>
         </div>

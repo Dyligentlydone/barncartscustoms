@@ -42,6 +42,17 @@ export default function ContactPage() {
                 </div>
               ))}
             </div>
+            <a
+              href="https://www.facebook.com/people/Barn-Carts-Customs/61593689236131/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2.5 border border-slate-line px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-cream/80 transition-colors hover:border-red/60 hover:text-cream"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+                <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9V11H8v3h2.3v7h3.2Z" />
+              </svg>
+              Follow Us On Facebook
+            </a>
             <div className="mt-10 border border-slate-line bg-coal p-8">
               <h3 className="font-display text-xl font-semibold text-cream">
                 Custom Builds
