@@ -529,6 +529,20 @@ function ExteriorScene({
           <ellipse cx="800" cy="892" rx="420" ry="26" fill="#000" opacity="0.5" />
         </g>
 
+        {/* The owners — standing in the yard left of the barn (preview) */}
+        <g>
+          <ellipse cx="435" cy="898" rx="100" ry="13" fill="#000" opacity="0.55" />
+          <image
+            href="/family.png"
+            x="347"
+            y="660"
+            width="176"
+            height="235"
+            preserveAspectRatio="xMidYMax meet"
+            style={{ filter: "brightness(0.72) saturate(0.9)" }}
+          />
+        </g>
+
         {/* Fog + vignette */}
         <rect x="0" y="820" width="1600" height="180" fill="url(#fog)" />
         <ellipse cx="300" cy="900" rx="380" ry="46" fill="#8fa3bd" opacity="0.04" />
