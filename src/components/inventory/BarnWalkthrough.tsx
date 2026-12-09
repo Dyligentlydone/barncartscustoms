@@ -732,6 +732,40 @@ export default function BarnWalkthrough({ carts }: { carts: CarouselCart[] }) {
   const f = n > 1 ? rotate * (n - 1) : 0;
   const currentIndex = Math.min(n - 1, Math.max(0, Math.round(f)));
 
+  // Magnetic snap: when scrolling settles inside the carousel zone, glide
+  // to the nearest cart position so each cart clicks into place.
+  useEffect(() => {
+    if (n <= 1) return;
+    let settle: ReturnType<typeof setTimeout>;
+    let animating = false;
+    const onScroll = () => {
+      if (animating) return;
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const sectionTop = window.scrollY + rect.top;
+        const scrollable = el.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const pNow = Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollable));
+        if (pNow < 0.56 || pNow > 0.93) return;
+        const fNow = ((pNow - 0.58) / 0.34) * (n - 1);
+        const nearest = Math.min(n - 1, Math.max(0, Math.round(fNow)));
+        const targetP = 0.58 + (nearest / (n - 1)) * 0.34;
+        if (Math.abs(targetP - pNow) < 0.004) return;
+        animating = true;
+        window.scrollTo({ top: sectionTop + targetP * scrollable, behavior: "smooth" });
+        setTimeout(() => { animating = false; }, 900);
+      }, 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(settle);
+    };
+  }, [n]);
+
   // Clicking the barn doors: smoothly scroll into the barn — lands inside
   // with the lamp on and the first cart revealed.
   const enterBarn = () => {
