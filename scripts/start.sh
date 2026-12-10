@@ -9,7 +9,7 @@ npx prisma db push --skip-generate
 if [ -n "$UPLOAD_ROOT" ] && [ "$UPLOAD_ROOT" != "$(pwd)/uploads" ]; then
   echo "==> Syncing starter media into $UPLOAD_ROOT..."
   mkdir -p "$UPLOAD_ROOT"
-  cp -rn uploads/. "$UPLOAD_ROOT/" 2>/dev/null || true
+  cp -r uploads/. "$UPLOAD_ROOT/" 2>/dev/null || true
 fi
 
 echo "==> Seeding database (skips records that already exist)..."
