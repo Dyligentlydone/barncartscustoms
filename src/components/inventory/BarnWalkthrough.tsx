@@ -194,7 +194,7 @@ function ExteriorScene({
         </defs>
 
         {/* SKY */}
-        <rect width="1600" height="1000" fill="url(#sky)" />
+        <rect x="0" y="-800" width="1600" height="2600" fill="url(#sky)" />
         {STARS.map((s, i) => (
           <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#dfe6f2" opacity={s.o} />
         ))}
@@ -204,7 +204,7 @@ function ExteriorScene({
         <path d="M1170 850 L1170 792 Q1240 772 1300 790 Q1360 766 1430 788 Q1500 770 1560 792 L1600 784 L1600 850 Z" fill="#060a0e" />
 
         {/* GROUND */}
-        <rect x="0" y="840" width="1600" height="160" fill="url(#ground)" />
+        <rect x="0" y="840" width="1600" height="1000" fill="url(#ground)" />
         <polygon points="630,880 970,880 1210,1000 390,1000" fill="url(#drive)" />
         <polygon points="700,880 730,880 640,1000 590,1000" fill="#0c0a08" opacity="0.7" />
         <polygon points="870,880 900,880 1010,1000 960,1000" fill="#0c0a08" opacity="0.7" />
@@ -544,10 +544,10 @@ function ExteriorScene({
         </g>
 
         {/* Fog + vignette */}
-        <rect x="0" y="820" width="1600" height="180" fill="url(#fog)" />
+        <rect x="0" y="820" width="1600" height="900" fill="url(#fog)" />
         <ellipse cx="300" cy="900" rx="380" ry="46" fill="#8fa3bd" opacity="0.04" />
         <ellipse cx="1300" cy="910" rx="420" ry="50" fill="#8fa3bd" opacity="0.04" />
-        <rect width="1600" height="1000" fill="url(#vignette)" />
+        <rect x="0" y="-800" width="1600" height="2600" fill="url(#vignette)" />
       </svg>
     </div>
   );
@@ -556,7 +556,7 @@ function ExteriorScene({
 /* ============================== PAD CAROUSEL ============================== */
 
 /* Scene geometry passed to each cart: where the barn-floor anchor point
-   (svg coords 800, 875) lands on screen, plus the relative zoom scale. */
+   (svg coords 800, 838) lands on screen, plus the relative zoom scale. */
 type PadGeo = { x: number; y: number; rel: number; vw: number };
 
 /* The cart visual — anchored INSIDE the barn scene. It scales with the zoom,
@@ -605,7 +605,7 @@ function PadVisual({
           <img
             src={img}
             alt={cart.name}
-            className="h-[80vh] w-auto max-w-none object-contain"
+            className="h-[56vh] w-auto max-w-none object-contain md:h-[70vh]"
             style={{ filter: "drop-shadow(0 34px 28px rgba(0,0,0,0.65))" }}
           />
         ) : (
@@ -614,7 +614,7 @@ function PadVisual({
           </div>
         )}
         {/* Grounding shadow on the planks */}
-        <div className="-mt-[3vh] h-[4.5vh] w-[34rem] max-w-[80vw] rounded-[50%] bg-black/70 blur-xl" />
+        <div className="-mt-[1.5vh] h-[4.5vh] w-[30rem] max-w-[80vw] rounded-[50%] bg-black/70 blur-xl" />
       </div>
     </div>
   );
@@ -707,10 +707,22 @@ export default function BarnWalkthrough({ carts }: { carts: CarouselCart[] }) {
   */
   const zoom = phase(p, 0, 0.42);
   const ze = zoom * zoom * (3 - 2 * zoom);
-  const vbX = 560 * ze;
-  const vbY = 537 * ze;
-  const vbW = 1600 + (520 - 1600) * ze;
-  const vbH = 1000 + (325 - 1000) * ze;
+  // Starting frame: desktop uses the full 1600x1000 scene. On portrait screens
+  // the cover-fit would crop the sides away entirely, so start in a tall frame
+  // matched to the screen aspect — wide enough to include the owners at x259
+  // through the barn edge at x1150, ground line sitting low in frame.
+  const aspect = size.w / size.h;
+  let sx0 = 0, sy0 = 0, sw0 = 1600, sh0 = 1000;
+  if (aspect < 1) {
+    sw0 = 1050;
+    sh0 = sw0 / aspect;
+    sx0 = 800 - sw0 / 2;
+    sy0 = 900 - 0.8 * sh0;
+  }
+  const vbX = sx0 + (540 - sx0) * ze;
+  const vbY = sy0 + (537 - sy0) * ze;
+  const vbW = sw0 + (520 - sw0) * ze;
+  const vbH = sh0 + (325 - sh0) * ze;
   const viewBox = `${vbX} ${vbY} ${vbW} ${vbH}`;
 
   const doors = phase(p, 0.13, 0.26);
@@ -724,7 +736,7 @@ export default function BarnWalkthrough({ carts }: { carts: CarouselCart[] }) {
   const sfFrozen = Math.max(size.w / 520, size.h / 325);
   const geo: PadGeo = {
     x: offX + (800 - vbX) * sf,
-    y: offY + (875 - vbY) * sf,
+    y: offY + ((aspect < 1 ? 850 : 856) - vbY) * sf,
     rel: sf / sfFrozen,
     vw: size.w,
   };

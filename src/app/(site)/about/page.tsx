@@ -48,11 +48,14 @@ export default function AboutPage() {
             <Reveal>
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/family.png"
-                  alt="Randy & Julie Haverkamp with their family"
-                  className="w-full border border-slate-line bg-coal object-cover"
-                />
+                <div className="flex aspect-square w-full items-center justify-center border border-slate-line bg-coal">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/logo.jpg"
+                    alt="Barn Carts Customs LLC"
+                    className="h-2/3 w-2/3 rounded-full object-cover ring-1 ring-slate-line"
+                  />
+                </div>
                 <div className="absolute -bottom-5 -right-5 h-full w-full border border-red/30 -z-10" />
               </div>
             </Reveal>
