@@ -97,7 +97,7 @@ export default function AboutPage() {
           <Reveal>
             <p className="eyebrow">What We Stand For</p>
             <h2 className="mt-4 font-display text-4xl font-semibold text-cream">
-              The Barn Standard
+              The Standard
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-px overflow-hidden border border-slate-line bg-slate-line sm:grid-cols-2">
