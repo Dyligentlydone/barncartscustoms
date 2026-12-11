@@ -21,26 +21,24 @@ export default function Gallery({
 
   return (
     <div>
-      <div className="aspect-[3/2] overflow-hidden border border-slate-line bg-navy-deep">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={images[active].url}
-          alt={alt}
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={images[active].url}
+        alt={alt}
+        className="w-full h-auto"
+      />
       {images.length > 1 && (
         <div className="mt-3 grid grid-cols-5 gap-3">
           {images.map((img, i) => (
             <button
               key={img.url + i}
               onClick={() => setActive(i)}
-              className={`aspect-[3/2] overflow-hidden border transition-colors ${
-                i === active ? "border-red" : "border-slate-line hover:border-muted"
+              className={`aspect-[3/2] overflow-hidden transition-opacity ${
+                i === active ? "opacity-100 ring-1 ring-red" : "opacity-50 hover:opacity-90"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img.url} alt={`${alt} ${i + 1}`} className="h-full w-full object-cover" />
+              <img src={img.url} alt={`${alt} ${i + 1}`} className="h-full w-full object-contain" />
             </button>
           ))}
         </div>
