@@ -27,7 +27,6 @@ export default function Footer() {
               <li><Link href="/accessories" className="hover:text-red-bright transition-colors">Accessories</Link></li>
               <li><Link href="/about" className="hover:text-red-bright transition-colors">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-red-bright transition-colors">Contact Us</Link></li>
-              <li><Link href="/admin" className="hover:text-red-bright transition-colors">Dealer Login</Link></li>
             </ul>
           </div>
 
