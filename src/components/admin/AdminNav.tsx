@@ -8,6 +8,7 @@ const items = [
   { href: "/admin/carts", label: "Golf Carts" },
   { href: "/admin/accessories", label: "Accessories" },
   { href: "/admin/inquiries", label: "Inquiries" },
+  { href: "/admin/settings", label: "Settings" },
 ];
 
 export default function AdminNav({ horizontal = false }: { horizontal?: boolean }) {

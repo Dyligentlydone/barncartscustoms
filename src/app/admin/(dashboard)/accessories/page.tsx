@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConfirmButton from "@/components/admin/ConfirmButton";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
 import { deleteAccessory } from "@/app/actions/admin";
@@ -59,12 +60,12 @@ export default async function AdminAccessoriesPage() {
               </Link>
               <form action={deleteAccessory}>
                 <input type="hidden" name="id" value={a.id} />
-                <button
-                  type="submit"
+                <ConfirmButton
+                  message={`Delete "${a.name}" permanently? This cannot be undone.`}
                   className="border border-slate-line px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:border-red hover:text-red-bright"
                 >
                   Delete
-                </button>
+                </ConfirmButton>
               </form>
             </div>
           </div>

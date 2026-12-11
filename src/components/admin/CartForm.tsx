@@ -177,6 +177,10 @@ export default function CartForm({ cart }: { cart?: CartData }) {
                       formAction={deleteCartImage}
                       formNoValidate
                       onClick={(e) => {
+                        if (!window.confirm("Delete this photo?")) {
+                          e.preventDefault();
+                          return;
+                        }
                         const form = e.currentTarget.form!;
                         (form.elements.namedItem("imageActionId") as HTMLInputElement).value = img.id;
                       }}

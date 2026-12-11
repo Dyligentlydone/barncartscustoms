@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConfirmButton from "@/components/admin/ConfirmButton";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
 import { deleteCart, moveCart } from "@/app/actions/admin";
@@ -98,12 +99,12 @@ export default async function AdminCartsPage() {
               </Link>
               <form action={deleteCart}>
                 <input type="hidden" name="id" value={cart.id} />
-                <button
-                  type="submit"
+                <ConfirmButton
+                  message={`Delete "${cart.name}" permanently? This also removes its photos and cannot be undone.`}
                   className="border border-slate-line px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:border-red hover:text-red-bright"
                 >
                   Delete
-                </button>
+                </ConfirmButton>
               </form>
             </div>
           </div>

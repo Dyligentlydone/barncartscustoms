@@ -1,3 +1,4 @@
+import ConfirmButton from "@/components/admin/ConfirmButton";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { updateInquiryStatus, deleteInquiry } from "@/app/actions/admin";
@@ -69,12 +70,12 @@ export default async function AdminInquiriesPage() {
                   ))}
                 <form action={deleteInquiry}>
                   <input type="hidden" name="id" value={inq.id} />
-                  <button
-                    type="submit"
+                  <ConfirmButton
+                    message={`Delete this inquiry from ${inq.name}? This cannot be undone.`}
                     className="border border-slate-line px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:border-red hover:text-red-bright"
                   >
                     Delete
-                  </button>
+                  </ConfirmButton>
                 </form>
               </div>
             </div>

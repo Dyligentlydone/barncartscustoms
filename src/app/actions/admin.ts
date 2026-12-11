@@ -17,6 +17,31 @@ import { redirect } from "next/navigation";
 
 export type ActionState = { ok: boolean; error?: string } | null;
 
+/* Simple brute-force guard: lock a username out after repeated failures.
+   In-memory is fine — single instance, and the worst case of a restart
+   is the counter resetting. */
+const attempts = new Map<string, { count: number; lockedUntil: number }>();
+const MAX_ATTEMPTS = 5;
+const LOCK_MS = 10 * 60 * 1000;
+
+function loginLocked(username: string): boolean {
+  const a = attempts.get(username);
+  if (!a) return false;
+  if (a.lockedUntil > Date.now()) return true;
+  if (a.lockedUntil && a.lockedUntil <= Date.now()) attempts.delete(username);
+  return false;
+}
+
+function recordFailure(username: string) {
+  const a = attempts.get(username) ?? { count: 0, lockedUntil: 0 };
+  a.count += 1;
+  if (a.count >= MAX_ATTEMPTS) {
+    a.lockedUntil = Date.now() + LOCK_MS;
+    a.count = 0;
+  }
+  attempts.set(username, a);
+}
+
 const UPLOAD_ROOT = process.env.UPLOAD_ROOT ?? path.join(process.cwd(), "uploads");
 const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"]);
 
@@ -28,10 +53,15 @@ export async function login(
 ): Promise<ActionState> {
   const username = String(formData.get("username") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  if (loginLocked(username)) {
+    return { ok: false, error: "Too many failed attempts. Try again in 10 minutes." };
+  }
   const user = await prisma.adminUser.findUnique({ where: { username } });
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    recordFailure(username);
     return { ok: false, error: "Invalid username or password." };
   }
+  attempts.delete(username);
   await setSessionCookie(username);
   redirect("/admin");
 }
@@ -204,6 +234,39 @@ export async function moveCart(formData: FormData) {
   revalidatePath("/admin/carts");
   revalidatePath("/inventory");
   revalidatePath("/");
+}
+
+/* ---------------- Settings ---------------- */
+
+export async function changePassword(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const username = await requireAdmin();
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  if (!current || !next || !confirm) {
+    return { ok: false, error: "All fields are required." };
+  }
+  if (next.length < 10) {
+    return { ok: false, error: "New password must be at least 10 characters." };
+  }
+  if (next !== confirm) {
+    return { ok: false, error: "New passwords don't match." };
+  }
+
+  const user = await prisma.adminUser.findUnique({ where: { username } });
+  if (!user || !(await bcrypt.compare(current, user.passwordHash))) {
+    return { ok: false, error: "Current password is incorrect." };
+  }
+
+  await prisma.adminUser.update({
+    where: { username },
+    data: { passwordHash: await bcrypt.hash(next, 10) },
+  });
+  return { ok: true };
 }
 
 /* ---------------- Accessories ---------------- */
