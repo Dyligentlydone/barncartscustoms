@@ -818,7 +818,7 @@ export default function BarnWalkthrough({ carts }: { carts: CarouselCart[] }) {
   return (
     <>
       {/* ============ Desktop: one continuous pinned sequence ============ */}
-      <section ref={sectionRef} className="relative h-[680vh]">
+      <section ref={sectionRef} className="relative h-[480vh] md:h-[680vh]">
         <div className="sticky top-0 h-screen overflow-hidden bg-black">
           {/* The barn — zooms in, doors open, lamp brightens, then freezes
               as the permanent backdrop for the carousel */}
