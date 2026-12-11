@@ -12,6 +12,7 @@ import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 import { revalidatePath } from "next/cache";
+import sharp from "sharp";
 import { redirect } from "next/navigation";
 
 export type ActionState = { ok: boolean; error?: string } | null;
@@ -49,7 +50,19 @@ async function saveUploadedFile(file: File, subdir: string): Promise<string | nu
   const dir = path.join(UPLOAD_ROOT, subdir);
   await fs.mkdir(dir, { recursive: true });
   const filename = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext}`;
-  await fs.writeFile(path.join(dir, filename), Buffer.from(await file.arrayBuffer()));
+  let buffer = Buffer.from(await file.arrayBuffer());
+  // Trim dead padding — transparent margins on cutouts (or uniform borders)
+  // otherwise make the subject render small and off-center.
+  if (ext !== ".svg" && ext !== ".gif") {
+    try {
+      const trimmed = await sharp(buffer).trim({ threshold: 10 }).toBuffer();
+      // Only keep the trim if it actually removed something meaningful
+      if (trimmed.length !== buffer.length) buffer = trimmed;
+    } catch {
+      // non-trimmable image — keep original
+    }
+  }
+  await fs.writeFile(path.join(dir, filename), buffer);
   return `/uploads/${subdir}/${filename}`;
 }
 
